@@ -1,0 +1,105 @@
+{
+  "ctor": {
+    "params": [],
+    "kwparams": {}
+  },
+  "methods": {
+    "audit_execution": {
+      "params": [
+        [
+          "proposal_id",
+          "string"
+        ],
+        [
+          "evidence_json",
+          "string"
+        ]
+      ],
+      "kwparams": {},
+      "readonly": false,
+      "ret": "any",
+      "payable": false
+    },
+    "challenge": {
+      "params": [
+        [
+          "proposal_id",
+          "string"
+        ],
+        [
+          "revision",
+          "int"
+        ],
+        [
+          "reason",
+          "string"
+        ],
+        [
+          "evidence_url",
+          "string"
+        ]
+      ],
+      "kwparams": {},
+      "readonly": false,
+      "ret": "any",
+      "payable": false
+    },
+    "finalize": {
+      "params": [
+        [
+          "proposal_id",
+          "string"
+        ]
+      ],
+      "kwparams": {},
+      "readonly": false,
+      "ret": "any",
+      "payable": false
+    },
+    "get_proposal": {
+      "params": [
+        [
+          "proposal_id",
+          "string"
+        ]
+      ],
+      "kwparams": {},
+      "readonly": true,
+      "ret": "string"
+    },
+    "list_proposals": {
+      "params": [],
+      "kwparams": {},
+      "readonly": true,
+      "ret": "string"
+    },
+    "register_proposal": {
+      "params": [
+        [
+          "proposal_id",
+          "string"
+        ],
+        [
+          "title",
+          "string"
+        ],
+        [
+          "source_url",
+          "string"
+        ],
+        [
+          "commitments_json",
+          "string"
+        ],
+        [
+          "challenge_seconds",
+          "int"
+        ]
+      ],
+      "kwparams": {},
+      "readonly": false,
+      "ret": "any",
+      "payable": false
+    }
+  }
+}

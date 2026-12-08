@@ -1,0 +1,6 @@
+{
+  "schema":"votescope.proposal.v1",
+  "approved":true,
+  "approval_url":"https://github.com/amzar1st/VoteScope-DAO-Proposal-Execution-Auditor/blob/main/docs/demo-proposal.json",
+  "body":"VOTESCOPE SYNTHETIC DEMO — NOT A REAL DAO VOTE. The VoteScope demo working group shall publish a public implementation report identifying the contract, frontend and test suite. The working group must publish an itemized expenditure ledger. The group may also host an optional community call. Approval of this demonstration mandate is attested by this repository publisher, solely for software testing."
+}

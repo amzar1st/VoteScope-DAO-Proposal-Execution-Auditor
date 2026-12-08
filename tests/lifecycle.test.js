@@ -1,0 +1,10 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {classify,monitor,pinned,escapeHtml} from '../frontend/lifecycle.js';
+test('accepted is provisional; finalized is terminal',()=>{assert.equal(classify({status:'ACCEPTED'}),'accepted');assert.equal(classify({status:'FINALIZED'}),'finalized');});
+test('reverted execution cannot be presented as success',()=>{assert.equal(classify({status:'FINALIZED',execution_result:'ERROR'}),'failed');assert.equal(classify({status:'UNDETERMINED'}),'failed');});
+test('monitor tracks pending, accepted, finalized',async()=>{let i=0;const states=['PENDING','ACCEPTED','FINALIZED'];const seen=[];await monitor({getTransaction:async()=>({status:states[i++]})},'0xabc',s=>seen.push(s),{sleep:async()=>{}});assert.deepEqual(seen,['pending','accepted','finalized']);});
+test('failure stops polling',async()=>{await assert.rejects(monitor({getTransaction:async()=>({status:'UNDETERMINED'})},'0xabc',()=>{},{sleep:async()=>{}}),/failed/);});
+test('timeout retains resumable pending state',async()=>{await assert.rejects(monitor({getTransaction:async()=>({status:'PENDING'})},'0xabc',()=>{},{attempts:1,sleep:async()=>{}}),/resume tracking/);});
+test('immutable source allowlist rejects mutable, private and deceptive URLs',()=>{assert(pinned('https://raw.githubusercontent.com/a/b/'+'a'.repeat(40)+'/x.md'));for(const u of ['http://localhost/a','https://raw.githubusercontent.com/a/b/main/x','https://raw.githubusercontent.com.evil/a/b/'+'a'.repeat(40)+'/x','https://raw.githubusercontent.com/a/b/'+'a'.repeat(40)+'/../x'])assert(!pinned(u));});
+test('untrusted source text is escaped',()=>assert.equal(escapeHtml('<img src=x onerror="alert(1)">'),'&lt;img src=x onerror=&quot;alert(1)&quot;&gt;'));
