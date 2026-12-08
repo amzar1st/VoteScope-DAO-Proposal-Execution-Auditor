@@ -25,6 +25,10 @@ Audit result: `PARTIAL_EXECUTION`. The report artifact itself establishes the re
 
 The website was published publicly and browser-tested for live contract reads, account selection, registration-receipt tracking, navigation and layout. Transaction signing is handed to Studio’s built-in wallet; the website does not claim to control or authenticate Studio accounts. The app verifies both consensus decision and successful execution before showing finalized success.
 
+A separate synthetic record `votescope-finality-01` used a 60-second review window to test finalization without changing the challenged demonstration. Registration `0x384c26347a616c850e7229a57ba7fbf6acf83ff821226a710c2824a99f352154`, audit `0xc26bc7e44236c8cd17b29bce0ce8a340a515d7b45e2c5ced5734412966549b59`, and finalization `0x4aa7f5746f47231f21e9ba64fb2a1f9590b63df1f537924f7eeb4f18ea3c4566` all reached accepted, successful finalized execution. The contract read shows `finalized: true`; the frontend disables further writes on this record. The 60-second window is a test fixture, not a recommended DAO review period.
+
+Screenshots from the actual public deployment are [`votescope-dashboard.jpg`](votescope-dashboard.jpg) and [`votescope-findings.jpg`](votescope-findings.jpg). The website was also checked for exact method/parameter preparation and the Studio signing handoff. A prepared registration was left unsigned to avoid an unnecessary duplicate on-chain record.
+
 ## Automated verification
 
 - 26 contract tests pass using the actual pinned Studio-compatible source and official direct runner, with mocked external evidence / model outputs.
@@ -50,6 +54,10 @@ node scripts/collect-evidence.mjs
 ```
 
 These are read-only RPC checks. `deployment.json`, `verified-transactions.json`, `transaction-hashes.json` and `onchain-state.json` are the machine-readable handoff. Full raw receipts can be queried from the listed hashes; irrelevant validator configuration and repetitive logs are not published as project source.
+
+## Hosted CI
+
+GitHub Actions **VoteScope checks**, run 1 (`48082226965`), completed successfully for implementation commit `cf1b5edca3261289d4e84a2bf8a82d43ba7f6dab`. This independently ran dependency installation, frontend tests, the production build, contract tests and GenVM validation. Evidence-only updates do not rerun unchanged code checks.
 
 ## Explicit limitations
 

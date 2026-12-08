@@ -18,6 +18,10 @@
 
 **Deployment transaction:** https://explorer-studio.genlayer.com/transactions/0xf5941132058c8c09e741d380b5716c0295a74aea8e079528d9ae755e8b4dc1f6
 
+**Successful audit transaction:** https://explorer-studio.genlayer.com/transactions/0x44becaaeb681416b7ace0304e366e026bdcbea26de7e8c8cd9828134101accd2
+
+**Finalization transaction:** https://explorer-studio.genlayer.com/transactions/0x4aa7f5746f47231f21e9ba64fb2a1f9590b63df1f537924f7eeb4f18ea3c4566
+
 ## Description
 
 VoteScope audits whether DAO execution follows a registered proposal. It freezes a commit-pinned governance manifest, distinguishes required obligations from optional suggestions, and maps public execution evidence to each commitment. GenLayer validators independently derive findings; deterministic code validates exact quotations, recipient addresses and native ETH amounts. Members inspect evidence, hashes, revision history and four bounded outcomes, then submit counter-evidence during a challenge window. Challenged revisions cannot finalize. The public dashboard reads the deployed contract, prepares calls for Studio’s built-in wallet, and tracks real receipts through consensus and finality. The MVP uses publisher-attested approval manifests; it does not authenticate DAO votes or execute treasury payouts. The clearly labeled synthetic demo and automated tests document the implementation and its limits.

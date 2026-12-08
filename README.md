@@ -6,6 +6,8 @@ VoteScope connects an approved DAO mandate to the evidence of its execution. Mem
 
 The app runs on **GenLayer Studionet, chain 61999**. It is a development deployment and may reset. Current addresses and verified receipts are recorded in [`docs/deployment.json`](docs/deployment.json) and [`docs/verified-transactions.json`](docs/verified-transactions.json). The demo is explicitly synthetic, not a real DAO decision or treasury action.
 
+![VoteScope public dashboard](docs/votescope-dashboard.jpg)
+
 ## Product workflow
 
 1. A DAO publishes an approved governance manifest in its public GitHub repository. The registrar supplies an immutable commit-pinned raw URL, source quotations, a complete commitment checklist, and a challenge window.
