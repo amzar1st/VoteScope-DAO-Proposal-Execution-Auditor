@@ -94,3 +94,39 @@ def test_duplicate_challenge_rejected(env):
     vm,c=env;register(c);audit(vm,c)
     c.challenge('proposal-1',1,'Evidence contradicts this conclusion.',DOC)
     with pytest.raises(Exception,match='One challenge'):c.challenge('proposal-1',1,'Another objection on same revision.',DOC)
+
+def test_independent_validator_accepts_agreeing_findings(env):
+    vm,c=env;register(c);audit(vm,c)
+    assert vm.run_validator() is True
+
+def test_independent_validator_rejects_forged_fulfillment(env):
+    vm,c=env;register(c);audit(vm,c,'UNKNOWN')
+    forged=[{'id':'report','status':'FULFILLED','evidence_index':0,'quote':'The public treasury working group report','reason':'Forged leader status'}]
+    assert vm.run_validator(leader_result=forged) is False
+
+@pytest.mark.parametrize('to,value,receipt,expected',[
+    ('0x'+'1'*40,'0xde0b6b3a7640000',{'status':'0x1','blockNumber':'0x123'},'WITHIN_MANDATE'),
+    ('0x'+'2'*40,'0xde0b6b3a7640000',{'status':'0x1','blockNumber':'0x123'},'OUTSIDE_MANDATE'),
+    ('0x'+'1'*40,'0x1',{'status':'0x1','blockNumber':'0x123'},'OUTSIDE_MANDATE'),
+    ('0x'+'1'*40,'0xde0b6b3a7640000',{'status':'0x0','blockNumber':'0x123'},'INSUFFICIENT_EVIDENCE'),
+    ('0x'+'1'*40,'0xde0b6b3a7640000',None,'INSUFFICIENT_EVIDENCE'),
+])
+def test_native_eth_checks_use_rpc_fields(env,monkeypatch,to,value,receipt,expected):
+    from types import SimpleNamespace
+    import genlayer.gl as gl
+    vm,c=env
+    source=SOURCE.replace('proposal.json','payment.json')
+    quote='Pay exactly 1 ETH to 0x'+'1'*40+'.'
+    vm.mock_web(source,{'status':200,'body':json.dumps({'schema':'votescope.proposal.v1','approved':True,'approval_url':'https://example.org/vote/2','body':quote})})
+    rows=[dict(COMMITMENTS[0],quote=quote,recipient='0x'+'1'*40,amount_wei='1000000000000000000')]
+    register(c,source_url=source,commitments_json=json.dumps(rows))
+    vm.mock_llm('You audit DAO execution',json.dumps({'findings':[{'id':'report','status':'UNKNOWN','evidence_index':-1,'quote':'','reason':'Transaction-only evidence is checked deterministically.'}]}))
+    def rpc(url,**kwargs):
+        assert url=='https://ethereum-rpc.publicnode.com'
+        method=json.loads(kwargs['body'])['method']
+        result={'to':to,'value':value} if method=='eth_getTransactionByHash' else receipt
+        return SimpleNamespace(body=json.dumps({'result':result}).encode())
+    monkeypatch.setattr(gl.nondet.web,'request',rpc)
+    c.audit_execution('proposal-1',json.dumps([{'commitment_id':'report','url':'','transaction_hash':'0x'+'a'*64}]))
+    p=json.loads(c.get_proposal('proposal-1'))
+    assert p['revisions'][-1]['outcome']==expected

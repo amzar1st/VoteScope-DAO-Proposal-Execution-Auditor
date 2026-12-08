@@ -1,0 +1,199 @@
+[
+  {
+    "id": "votescope-demo-01",
+    "title": "VoteScope demo working group — synthetic mandate",
+    "source_url": "https://raw.githubusercontent.com/amzar1st/VoteScope-DAO-Proposal-Execution-Auditor/62cb2fba244c191e97f6f18c4dffc4bc40dd889e/docs/demo-proposal.json",
+    "source_sha256": "da0714d1690e91428e07f853c8b3789ce429e5bec485ece20a252796f7d91acb",
+    "source_body": "VOTESCOPE SYNTHETIC DEMO — NOT A REAL DAO VOTE. The VoteScope demo working group shall publish a public implementation report identifying the contract, frontend and test suite. The working group must publish an itemized expenditure ledger. The group may also host an optional community call. Approval of this demonstration mandate is attested by this repository publisher, solely for software testing.",
+    "approval_url": "https://github.com/amzar1st/VoteScope-DAO-Proposal-Execution-Auditor/blob/main/docs/demo-proposal.json",
+    "approval_status": "PUBLISHER_ATTESTED",
+    "owner": "0xd410A16A05022918E5F8FBC0f4aCBA41AD86F00C",
+    "created_at": 1796739699,
+    "challenge_seconds": 86400,
+    "commitments": [
+      {
+        "id": "report",
+        "text": "Publish the implementation report",
+        "kind": "REQUIRED",
+        "quote": "The VoteScope demo working group shall publish a public implementation report identifying the contract, frontend and test suite.",
+        "recipient": "",
+        "amount_wei": ""
+      },
+      {
+        "id": "ledger",
+        "text": "Publish an itemized expenditure ledger",
+        "kind": "REQUIRED",
+        "quote": "The working group must publish an itemized expenditure ledger.",
+        "recipient": "",
+        "amount_wei": ""
+      },
+      {
+        "id": "call",
+        "text": "Host a community call",
+        "kind": "OPTIONAL",
+        "quote": "The group may also host an optional community call.",
+        "recipient": "",
+        "amount_wei": ""
+      }
+    ],
+    "revisions": [
+      {
+        "number": 1,
+        "created_at": 1796739767,
+        "challenge_deadline": 1796826167,
+        "evidence": [
+          {
+            "commitment_id": "report",
+            "url": "https://raw.githubusercontent.com/amzar1st/VoteScope-DAO-Proposal-Execution-Auditor/62cb2fba244c191e97f6f18c4dffc4bc40dd889e/docs/demo-report.md",
+            "transaction_hash": ""
+          },
+          {
+            "commitment_id": "ledger",
+            "url": "https://raw.githubusercontent.com/amzar1st/VoteScope-DAO-Proposal-Execution-Auditor/62cb2fba244c191e97f6f18c4dffc4bc40dd889e/docs/demo-report.md",
+            "transaction_hash": ""
+          },
+          {
+            "commitment_id": "call",
+            "url": "https://raw.githubusercontent.com/amzar1st/VoteScope-DAO-Proposal-Execution-Auditor/62cb2fba244c191e97f6f18c4dffc4bc40dd889e/docs/demo-report.md",
+            "transaction_hash": ""
+          }
+        ],
+        "document_sha256": [
+          "80a317627da7f487b2c0cafce9d8293a92302ee9b635528860e4b93170f161d1",
+          "80a317627da7f487b2c0cafce9d8293a92302ee9b635528860e4b93170f161d1",
+          "80a317627da7f487b2c0cafce9d8293a92302ee9b635528860e4b93170f161d1"
+        ],
+        "findings": [
+          {
+            "id": "report",
+            "status": "FULFILLED",
+            "evidence_index": 0,
+            "quote": "The public VoteScope implementation report identifies the Intelligent Contract at contracts/votescope.py, the frontend at frontend/main.js, and the automated contract test suite at tests/test_contract.py.",
+            "reason": "The retrieved report is itself the published implementation report and identifies the contract, frontend and test suite, as the commitment requires."
+          },
+          {
+            "id": "ledger",
+            "status": "UNKNOWN",
+            "evidence_index": 1,
+            "quote": "",
+            "reason": "The document says the itemized expenditure ledger has not yet been published. No partial ledger was delivered, so this is non-delivery (UNKNOWN), not a deviation."
+          },
+          {
+            "id": "call",
+            "status": "OPTIONAL",
+            "evidence_index": 2,
+            "quote": "",
+            "reason": "The community call is optional, so it is not a required commitment. The document says none has been held."
+          }
+        ],
+        "transaction_checks": [],
+        "outcome": "PARTIAL_EXECUTION"
+      }
+    ],
+    "challenges": [
+      {
+        "revision": 1,
+        "sender": "0xd410A16A05022918E5F8FBC0f4aCBA41AD86F00C",
+        "reason": "Synthetic reviewer challenge: keep the missing itemized ledger visible and verify that the optional call is not treated as a required deliverable.",
+        "evidence_url": "https://raw.githubusercontent.com/amzar1st/VoteScope-DAO-Proposal-Execution-Auditor/62cb2fba244c191e97f6f18c4dffc4bc40dd889e/docs/demo-challenge.md",
+        "sha256": "1567cdfb17cfcecd1399bf5add4ddbbd4e8d4a43f3c244b18dd18b6b1981648b",
+        "created_at": 1796739830
+      }
+    ],
+    "finalized": false
+  },
+  {
+    "id": "votescope-finality-01",
+    "title": "VoteScope short-window lifecycle test — synthetic",
+    "source_url": "https://raw.githubusercontent.com/amzar1st/VoteScope-DAO-Proposal-Execution-Auditor/62cb2fba244c191e97f6f18c4dffc4bc40dd889e/docs/demo-proposal.json",
+    "source_sha256": "da0714d1690e91428e07f853c8b3789ce429e5bec485ece20a252796f7d91acb",
+    "source_body": "VOTESCOPE SYNTHETIC DEMO — NOT A REAL DAO VOTE. The VoteScope demo working group shall publish a public implementation report identifying the contract, frontend and test suite. The working group must publish an itemized expenditure ledger. The group may also host an optional community call. Approval of this demonstration mandate is attested by this repository publisher, solely for software testing.",
+    "approval_url": "https://github.com/amzar1st/VoteScope-DAO-Proposal-Execution-Auditor/blob/main/docs/demo-proposal.json",
+    "approval_status": "PUBLISHER_ATTESTED",
+    "owner": "0xd410A16A05022918E5F8FBC0f4aCBA41AD86F00C",
+    "created_at": 1796739858,
+    "challenge_seconds": 60,
+    "commitments": [
+      {
+        "id": "report",
+        "text": "Publish the implementation report",
+        "kind": "REQUIRED",
+        "quote": "The VoteScope demo working group shall publish a public implementation report identifying the contract, frontend and test suite.",
+        "recipient": "",
+        "amount_wei": ""
+      },
+      {
+        "id": "ledger",
+        "text": "Publish an itemized expenditure ledger",
+        "kind": "REQUIRED",
+        "quote": "The working group must publish an itemized expenditure ledger.",
+        "recipient": "",
+        "amount_wei": ""
+      },
+      {
+        "id": "call",
+        "text": "Host a community call",
+        "kind": "OPTIONAL",
+        "quote": "The group may also host an optional community call.",
+        "recipient": "",
+        "amount_wei": ""
+      }
+    ],
+    "revisions": [
+      {
+        "number": 1,
+        "created_at": 1796739993,
+        "challenge_deadline": 1796740053,
+        "evidence": [
+          {
+            "commitment_id": "report",
+            "url": "https://raw.githubusercontent.com/amzar1st/VoteScope-DAO-Proposal-Execution-Auditor/62cb2fba244c191e97f6f18c4dffc4bc40dd889e/docs/demo-report.md",
+            "transaction_hash": ""
+          },
+          {
+            "commitment_id": "ledger",
+            "url": "https://raw.githubusercontent.com/amzar1st/VoteScope-DAO-Proposal-Execution-Auditor/62cb2fba244c191e97f6f18c4dffc4bc40dd889e/docs/demo-report.md",
+            "transaction_hash": ""
+          },
+          {
+            "commitment_id": "call",
+            "url": "https://raw.githubusercontent.com/amzar1st/VoteScope-DAO-Proposal-Execution-Auditor/62cb2fba244c191e97f6f18c4dffc4bc40dd889e/docs/demo-report.md",
+            "transaction_hash": ""
+          }
+        ],
+        "document_sha256": [
+          "80a317627da7f487b2c0cafce9d8293a92302ee9b635528860e4b93170f161d1",
+          "80a317627da7f487b2c0cafce9d8293a92302ee9b635528860e4b93170f161d1",
+          "80a317627da7f487b2c0cafce9d8293a92302ee9b635528860e4b93170f161d1"
+        ],
+        "findings": [
+          {
+            "id": "report",
+            "status": "FULFILLED",
+            "evidence_index": 0,
+            "quote": "The public VoteScope implementation report identifies the Intelligent Contract at contracts/votescope.py, the frontend at frontend/main.js, and the automated contract test suite at tests/test_contract.py.",
+            "reason": "The implementation report has been published and identifies the required contract, frontend, and test suite."
+          },
+          {
+            "id": "ledger",
+            "status": "UNKNOWN",
+            "evidence_index": 1,
+            "quote": "The itemized expenditure ledger has not yet been published.",
+            "reason": "Explicitly not yet delivered with no partial deliverable is classified as UNKNOWN."
+          },
+          {
+            "id": "call",
+            "status": "OPTIONAL",
+            "evidence_index": 2,
+            "quote": "No community call has been held; the mandate describes a call as optional.",
+            "reason": "The community call is optional and was not held."
+          }
+        ],
+        "transaction_checks": [],
+        "outcome": "PARTIAL_EXECUTION"
+      }
+    ],
+    "challenges": [],
+    "finalized": false
+  }
+]

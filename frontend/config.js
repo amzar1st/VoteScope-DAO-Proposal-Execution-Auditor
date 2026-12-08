@@ -1,1 +1,1 @@
-export const deployment = {address:'',chainId:61999,network:'Studionet',studio:'https://studio.genlayer.com',rpc:'https://studio.genlayer.com/api',verified:false};
+export const deployment = {address:'0xAe34ddaBFeaF3f00E0f81129c94AecE20Ecc5bf0',chainId:61999,network:'Studionet',studio:'https://studio.genlayer.com',rpc:'https://studio.genlayer.com/api',verified:true};

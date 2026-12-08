@@ -1,0 +1,10 @@
+{
+  "address": "0xAe34ddaBFeaF3f00E0f81129c94AecE20Ecc5bf0",
+  "chainId": 61999,
+  "network": "Studionet",
+  "transaction_hash": "0xf5941132058c8c09e741d380b5716c0295a74aea8e079528d9ae755e8b4dc1f6",
+  "source_sha256": "34ad85dbca68b964a8d04738754050d32775d5a9dedb1eeb63d88b732022d5be",
+  "source_matches_chain": true,
+  "classification": "finalized",
+  "checked_at": "2026-12-08T14:23:21.272Z"
+}

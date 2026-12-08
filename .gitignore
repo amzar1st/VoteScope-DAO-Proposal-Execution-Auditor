@@ -6,3 +6,6 @@ __pycache__/
 !.env.example
 .openai/*
 !.openai/hosting.json
+artifacts/
+docs/*-receipt.json
+.venv/

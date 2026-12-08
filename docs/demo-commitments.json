@@ -1,0 +1,26 @@
+[
+  {
+    "id": "report",
+    "text": "Publish the implementation report",
+    "kind": "REQUIRED",
+    "quote": "The VoteScope demo working group shall publish a public implementation report identifying the contract, frontend and test suite.",
+    "recipient": "",
+    "amount_wei": ""
+  },
+  {
+    "id": "ledger",
+    "text": "Publish an itemized expenditure ledger",
+    "kind": "REQUIRED",
+    "quote": "The working group must publish an itemized expenditure ledger.",
+    "recipient": "",
+    "amount_wei": ""
+  },
+  {
+    "id": "call",
+    "text": "Host a community call",
+    "kind": "OPTIONAL",
+    "quote": "The group may also host an optional community call.",
+    "recipient": "",
+    "amount_wei": ""
+  }
+]

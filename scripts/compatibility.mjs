@@ -1,4 +1,0 @@
-import {createClient} from 'genlayer-js';import {studionet} from 'genlayer-js/chains';import fs from 'node:fs';
-const c=createClient({chain:studionet});let source=fs.readFileSync('contracts/votescope.py','utf8');
-const old=source.replace('# v0.2.16\n','').replace('1zr6nqk597d97kg0dyxg0shhrykx5v02zjgnyrajapy4wlqvfvwh','1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6').replace('import genlayer as gl','from genlayer import *').replace('gl.contract.Contract','gl.Contract').replaceAll('gl.TreeMap','TreeMap').replaceAll('gl.DynArray','DynArray').replace('gl.vm.run_nondet(','gl.vm.run_nondet_unsafe(');
-try {const schema=await c.getContractSchemaForCode(old);console.log(JSON.stringify(schema));fs.writeFileSync('contracts/votescope.py',old);fs.writeFileSync('docs/contract-schema.json',JSON.stringify(schema,null,2));}catch(e){console.log(e.message.slice(0,3500));}
