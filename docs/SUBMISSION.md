@@ -16,11 +16,11 @@
 
 **Contract:** https://explorer-studio.genlayer.com/address/0xAe34ddaBFeaF3f00E0f81129c94AecE20Ecc5bf0
 
-**Deployment transaction:** https://explorer-studio.genlayer.com/transactions/0xf5941132058c8c09e741d380b5716c0295a74aea8e079528d9ae755e8b4dc1f6
+**Deployment transaction:** https://explorer-studio.genlayer.com/tx/0xf5941132058c8c09e741d380b5716c0295a74aea8e079528d9ae755e8b4dc1f6
 
-**Successful audit transaction:** https://explorer-studio.genlayer.com/transactions/0x44becaaeb681416b7ace0304e366e026bdcbea26de7e8c8cd9828134101accd2
+**Successful audit transaction:** https://explorer-studio.genlayer.com/tx/0x44becaaeb681416b7ace0304e366e026bdcbea26de7e8c8cd9828134101accd2
 
-**Finalization transaction:** https://explorer-studio.genlayer.com/transactions/0x4aa7f5746f47231f21e9ba64fb2a1f9590b63df1f537924f7eeb4f18ea3c4566
+**Finalization transaction:** https://explorer-studio.genlayer.com/tx/0x4aa7f5746f47231f21e9ba64fb2a1f9590b63df1f537924f7eeb4f18ea3c4566
 
 ## Description
 
